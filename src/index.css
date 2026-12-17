@@ -1,0 +1,527 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Светлая тема (высокий контраст, WCAG AA) ─── */
+:root {
+  --bg-canvas: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eef1f5;
+  --bg-surface-hover: #e2e7ee;
+  --border-subtle: #d4dce5;
+  --border-strong: #8793a3;
+
+  --text-primary: #15191e;
+  --text-secondary: #3f4854;
+  --text-muted: #555f6e;
+
+  --accent: #1a5bb8;
+  --accent-strong: #134896;
+  --accent-on: #ffffff;
+  --accent-container: #dce8fa;
+  --accent-on-container: #103a78;
+
+  --positive: #156c3d;
+  --positive-container: #dbf2e5;
+  --positive-on-container: #0f4f2c;
+
+  --negative: #b3261e;
+  --negative-container: #fce4e2;
+  --negative-on-container: #7c1812;
+
+  --warning: #875500;
+  --warning-container: #fef1d6;
+  --warning-on-container: #5c3900;
+
+  --svg-ink: #15191e;
+  --svg-muted: #5a6473;
+  --svg-surface: #e8edf3;
+  --svg-force: #b3261e;
+  --svg-velocity: #156c3d;
+  --svg-field: #1a5bb8;
+
+  color-scheme: light;
+}
+
+/* ─── Тёмная тема по умолчанию (Material Design 3 dark) ─── */
+html.dark {
+  --bg-canvas: #111316;
+  --bg-surface: #191c20;
+  --bg-surface-elevated: #22262c;
+  --bg-surface-hover: #2b3038;
+  --border-subtle: #2e333c;
+  --border-strong: #535b68;
+
+  --text-primary: #e6e8ec;
+  --text-secondary: #b8bfca;
+  --text-muted: #a0a9b6;
+
+  --accent: #82b5ff;
+  --accent-strong: #a7cbff;
+  --accent-on: #092547;
+  --accent-container: #1c2e45;
+  --accent-on-container: #d2e4ff;
+
+  --positive: #72d69e;
+  --positive-container: #143022;
+  --positive-on-container: #c5f2d8;
+
+  --negative: #f28b82;
+  --negative-container: #3b1d1c;
+  --negative-on-container: #fad2cf;
+
+  --warning: #f5c469;
+  --warning-container: #352811;
+  --warning-on-container: #fde8be;
+
+  --svg-ink: #e6e8ec;
+  --svg-muted: #98a1af;
+  --svg-surface: #22262c;
+  --svg-force: #f28b82;
+  --svg-velocity: #72d69e;
+  --svg-field: #82b5ff;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-surface-elevated);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-on: var(--accent-on);
+  --color-accent-container: var(--accent-container);
+  --color-accent-on-container: var(--accent-on-container);
+
+  --color-positive: var(--positive);
+  --color-positive-container: var(--positive-container);
+  --color-positive-on-container: var(--positive-on-container);
+
+  --color-negative: var(--negative);
+  --color-negative-container: var(--negative-container);
+  --color-negative-on-container: var(--negative-on-container);
+
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-warning-on-container: var(--warning-on-container);
+
+  --font-sans: 'Inter', 'Segoe UI', 'Roboto', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'Consolas', monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  /* Скрываем нативный крестик очистки в search-поле (используем собственный) */
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  select {
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ─── Обёртка KaTeX: защита от горизонтального скролла страницы ─── */
+.formula-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.formula-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.formula-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.sub-strip {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+}
+
+.sub-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.formula-scroll .katex-display {
+  margin: 0.15rem 0;
+  text-align: left;
+  width: max-content;
+}
+
+.formula-scroll-center .katex-display {
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* Явный визуальный индикатор горизонтального скролла у длинной формулы */
+.formula-scroll-wrap[data-overflow-right='true']::after {
+  content: '›';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.25rem;
+  pointer-events: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: linear-gradient(90deg, transparent 0%, var(--bg-surface-elevated) 72%);
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display > .katex {
+  font-size: 1.08em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Убираем content-visibility: auto, чтобы якорная прокрутка и sticky/fixed на мобильных работали точно */
+.formula-card {
+  contain: layout style;
+}
+
+/* ─── Подсветка целевой карточки по хэшу ─── */
+@keyframes target-flash {
+  0% {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.formula-card-targeted {
+  border-color: var(--accent);
+  animation: target-flash 1.4s ease-out;
+}
+
+/* ─── Подсветка результата в калькуляторе пропорций ─── */
+@keyframes calc-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.calc-result-pulse {
+  animation: calc-pulse 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── 3D-переворот карточки Flashcards ─── */
+.flashcard-scene {
+  perspective: 1100px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* ─── Анимация выдвижного меню / модалки ─── */
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-modal-in {
+  animation: modal-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formula-card-targeted,
+  .calc-result-pulse,
+  .animate-drawer-in,
+  .animate-modal-in {
+    animation: none;
+  }
+
+  .flashcard-inner {
+    transition: none;
+    transform-style: flat;
+  }
+
+  .flashcard-inner[data-flipped='true'] {
+    transform: none;
+  }
+
+  .flashcard-face {
+    transition: opacity 90ms linear;
+    transform: none;
+  }
+
+  .flashcard-inner[data-flipped='true'] .flashcard-front {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .flashcard-inner[data-flipped='false'] .flashcard-back {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+/* ─── Печать шпаргалки (katex-print-guard) ─── */
+.print-only {
+  display: none;
+}
+
+@page {
+  margin: 10mm;
+}
+
+@media print {
+  :root,
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f5f5f5;
+    --border-subtle: #c8c8cc;
+    --border-strong: #6b6b70;
+    --text-primary: #000000;
+    --text-secondary: #1f1f23;
+    --text-muted: #38383d;
+    --accent: #000000;
+    --accent-container: #ececef;
+    --accent-on-container: #000000;
+    --warning: #000000;
+    --warning-container: #f4f4f5;
+    --warning-on-container: #000000;
+    --svg-ink: #000000;
+    --svg-muted: #52525b;
+    --svg-surface: #f4f4f5;
+    --svg-force: #000000;
+    --svg-velocity: #27272a;
+    --svg-field: #18181b;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body.is-print-sheet-active .screen-only {
+    display: none !important;
+  }
+
+  .formula-card {
+    contain: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #d4d4d8 !important;
+    background: #ffffff !important;
+    margin-bottom: 8px;
+    padding: 8px !important;
+  }
+
+  .print-fallback-grid {
+    display: block !important;
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .print-columns-2 {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .print-columns-3 {
+    column-count: 3;
+    column-gap: 10px;
+  }
+
+  .print-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #d4d4d8;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 7px;
+    background: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .print-section-heading,
+  .print-sub-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  .print-section-heading {
+    column-span: all;
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 2px;
+    margin: 10px 0 6px;
+    font-size: 12pt;
+    font-weight: 700;
+  }
+
+  svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .formula-scroll-wrap::after {
+    display: none !important;
+  }
+
+  .formula-scroll {
+    overflow: visible !important;
+  }
+
+  .formula-scroll .katex-display {
+    width: auto;
+    min-width: 0;
+  }
+
+  .print-main-formula {
+    border-bottom: 1px solid #e4e4e7;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+
+  .print-main-formula .katex {
+    font-size: 1.02em;
+  }
+
+  .print-derived-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d4d4d8;
+    border-radius: 3px;
+    background: #f6f6f8;
+    padding: 1px 4px;
+  }
+
+  .print-derived-chip .katex {
+    font-size: 0.82em;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

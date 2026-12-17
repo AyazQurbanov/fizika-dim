@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#111316" />
+    <meta
+      name="description"
+      content="Полный справочник формул по физике для подготовки к экзаменам ГЭЦ (DİM) Азербайджана (7–11 классы, I и IV группы, RU/AZ)."
+    />
+    <title>Физика ГЭЦ (DİM) — Справочник формул</title>
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('dim-physics:v1:theme')
+          var isLight = saved === 'light'
+          document.documentElement.classList.toggle('dark', !isLight)
+          document.documentElement.style.colorScheme = isLight ? 'light' : 'dark'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', isLight ? '#F4F6F8' : '#111316')
+          var lang = localStorage.getItem('dim-physics:v1:lang')
+          if (lang === 'az' || lang === 'ru') {
+            document.documentElement.lang = lang
+          }
+        } catch (_e) {
+          // Игнорируем недоступность localStorage в приватном режиме
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
